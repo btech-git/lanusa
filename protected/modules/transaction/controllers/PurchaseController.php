@@ -349,7 +349,7 @@ class PurchaseController extends SelectionController {
             $worksheet->mergeCells("F{$counter}:H{$counter}");
             $worksheet->setCellValue("D{$counter}", 'NPWP ');
             $worksheet->setCellValue("E{$counter}", ': ');
-            $worksheet->setCellValue("F{$counter}", CHtml::value($purchase, 'branch.npwp'));
+            $worksheet->setCellValueExplicit("F{$counter}", $purchase->branch->npwp, PHPExcel_Cell_DataType::TYPE_STRING);
             $counter++;
         }
 
