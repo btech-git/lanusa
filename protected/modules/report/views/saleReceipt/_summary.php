@@ -1,7 +1,7 @@
 <?php
 Yii::app()->clientScript->registerCss('_report', '
 	.width1-1 { width: 15% }
-	.width1-2 { width: 15% }
+	.width1-2 { width: 10% }
 	.width1-3 { width: 35% }
 	.width1-4 { width: 35% }
 	
@@ -63,10 +63,10 @@ Yii::app()->clientScript->registerCss('_report', '
     
     <?php foreach ($saleReceiptSummary->dataProvider->data as $header): ?>
         <tr class="items1">
-            <td class="width1-1" style="text-align: left"><?php echo CHtml::encode($header->getCodeNumber(SaleReceiptHeader::CN_CONSTANT)); ?></td>
-            <td class="width1-2" style="text-align: center"><?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime($header->date))); ?></td>
-            <td class="width1-3" style="text-align: center"><?php echo CHtml::encode(CHtml::value($header, 'customer.company')); ?></td>
-            <td class="width1-4" style="text-align: left"><?php echo nl2br(CHtml::encode(CHtml::value($header, 'note'))); ?></td>
+            <td class="width1-1"><?php echo CHtml::encode($header->getCodeNumber(SaleReceiptHeader::CN_CONSTANT)); ?></td>
+            <td class="width1-2"><?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime($header->date))); ?></td>
+            <td class="width1-3"><?php echo CHtml::encode(CHtml::value($header, 'customer.company')); ?></td>
+            <td class="width1-4"><?php echo nl2br(CHtml::encode(CHtml::value($header, 'note'))); ?></td>
         </tr>
         
         <tr class="items2">
@@ -78,19 +78,31 @@ Yii::app()->clientScript->registerCss('_report', '
                 <table>
                     <?php foreach ($header->saleReceiptDetails as $detail): ?>
                         <tr>
-                            <td class="width2-1" style="text-align: left"><?php echo CHtml::encode($detail->saleInvoice ? $detail->saleInvoice->getCodeNumber(SaleInvoice::CN_CONSTANT) : ''); ?></td>
-                            <td class="width2-2" style="text-align: center"><?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime($detail->saleInvoice->date))); ?></td>
-                            <td class="width2-3" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'saleInvoice.grandTotal'))); ?></td>
-                            <td class="width2-5"><?php echo CHtml::encode($detail->saleInvoice ? $detail->saleInvoice->deliveryHeader->saleHeader->reference : ''); ?></td>
+                            <td class="width2-1">
+                                <?php echo CHtml::encode($detail->saleInvoice ? $detail->saleInvoice->getCodeNumber(SaleInvoice::CN_CONSTANT) : ''); ?>
+                            </td>
+                            <td class="width2-2" style="text-align: center">
+                                <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime($detail->saleInvoice->date))); ?>
+                            </td>
+                            <td class="width2-3" style="text-align: right">
+                                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'saleInvoice.grandTotal'))); ?>
+                            </td>
+                            <td class="width2-5">
+                                <?php echo CHtml::encode($detail->saleInvoice ? $detail->saleInvoice->deliveryHeader->saleHeader->reference : ''); ?>
+                            </td>
                             <td class="width2-4"><?php echo CHtml::encode(CHtml::value($detail, 'memo')); ?></td>
                         </tr>
                     <?php endforeach; ?>
 
                     <tr>
                         <td colspan="2" style="border-top: 0px solid;text-align: right;font-weight:bold">Total</td>
-                        <td class="width2-3" style="border-top: 1px solid;text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $header->totalInvoice)); ?></td>
+                        <td class="width2-3" style="border-top: 1px solid;text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $header->totalInvoice)); ?>
+                        </td>
                         <?php if ($header->salePaymentHeaders == null): ?>
-                            <td class="width2-4" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $header->totalInvoice)); ?></td>
+                            <td class="width2-4" style="text-align: right">
+                                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $header->totalInvoice)); ?>
+                            </td>
                         <?php else: ?>
                             <td class="width2-4"></td>
                         <?php endif; ?>
@@ -106,9 +118,13 @@ Yii::app()->clientScript->registerCss('_report', '
                         <?php $totalPayment = 0.00; ?>
                         <?php foreach ($header->salePaymentHeaders as $detail): ?>
                             <tr>
-                                <td class="width2-1" style="text-align: left"><?php echo CHtml::encode($detail->getCodeNumber(SalePaymentHeader::CN_CONSTANT)); ?></td>
-                                <td class="width2-2" style="text-align: center"><?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime($detail->date))); ?></td>
-                                <td class="width2-3" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'amountPaid'))); ?></td>
+                                <td class="width2-1"><?php echo CHtml::encode($detail->getCodeNumber(SalePaymentHeader::CN_CONSTANT)); ?></td>
+                                <td class="width2-2" style="text-align: center">
+                                    <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime($detail->date))); ?>
+                                </td>
+                                <td class="width2-3" style="text-align: right">
+                                    <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'amountPaid'))); ?>
+                                </td>
                                 <td colspan="2"></td>
                             </tr>
                             <?php $totalPayment += $detail->amountPaid; ?>
@@ -116,8 +132,12 @@ Yii::app()->clientScript->registerCss('_report', '
                         <?php $totalCredit = $header->totalInvoice - $totalPayment; ?>
                         <tr>
                             <td colspan="2" style="border-top: 0px solid;text-align: right;font-weight:bold">Total</td>
-                            <td class="width2-3" style="border-top: 1px solid;text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $totalPayment)); ?></td>
-                            <td colspan="2" style="text-align: center;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $totalCredit)); ?></td>
+                            <td class="width2-3" style="border-top: 1px solid;text-align: right">
+                                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $totalPayment)); ?>
+                            </td>
+                            <td colspan="2" style="text-align: center;">
+                                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $totalCredit)); ?>
+                            </td>
                         </tr>
                     </table>
                 </td>
@@ -137,15 +157,21 @@ Yii::app()->clientScript->registerCss('_report', '
                 <tr>
                     <th class="width2-1" style=" border-bottom: 0px solid;"></th>
                     <th class="width2-2" style="text-align: right; border-bottom: 0px solid;">Grand Total Faktur</th>
-                    <th class="width2-3" style="text-align: right; border-bottom: 0px solid;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $grandTotalInvoice)); ?></th>
+                    <th class="width2-3" style="text-align: right; border-bottom: 0px solid;">
+                        <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $grandTotalInvoice)); ?>
+                    </th>
                     <th class="width2-4" style=" border-bottom: 0px solid;"></th>
                 </tr>
                 
                 <tr>
                     <th class="width2-1" style=" border-bottom: 0px solid;"></th>
                     <th class="width2-2" style="text-align: right; border-bottom: 0px solid;">Grand Total Pembayaran</th>
-                    <th class="width2-3" style="text-align: right; border-bottom: 0px solid;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $grandTotalPayment)); ?></th>
-                    <th class="width2-4" style=" border-bottom: 0px solid; text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $grandTotalCredit)); ?></th>
+                    <th class="width2-3" style="text-align: right; border-bottom: 0px solid;">
+                        <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $grandTotalPayment)); ?>
+                    </th>
+                    <th class="width2-4" style=" border-bottom: 0px solid; text-align: right;">
+                        <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $grandTotalCredit)); ?>
+                    </th>
                 </tr>
             </table>
         </td>

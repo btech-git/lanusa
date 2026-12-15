@@ -20,18 +20,13 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <div class="row" style="background-color: #DFDFDF">
             Nama Produk
             <?php echo CHtml::activeTextField($product, 'name'); ?>
+            
             Kategori
-            <?php //echo CHtml::activeDropDownlist($product, 'category_id', CHtml::listData(Category::model()->findAll(), 'id', 'name'), array('empty'=>'-- Semua Kategori --')); ?>
-
-            <?php
-            echo CHtml::dropDownList('category', 'id', $listDataCategory, array(
+            <?php echo CHtml::dropDownList('category', 'id', $listDataCategory, array(
                 'empty' => '-Pilih Kategori-',
-                'options' => array($category => array('selected' => TRUE)))); //to preserve the selected value
-            ?>		
+            )); ?>		
 
         </div>
-
-
 
         <div class="row">
             Jumlah per Halaman
@@ -44,22 +39,10 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <div class="row">
             <?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?>
         </div>
-        <!--		
-                        <div class="row">
-                                Cabang
-        <?php
-//				echo CHtml::dropDownList('branch', 'id', $listData, array(
-//					'empty' => '-Pilih Cabang-', 
-//					'options' => array($branch => array('selected' => TRUE)))); //to preserve the selected value
-        ?>				
-                        </div>
-        -->	
+        
         <div class="row button">
             <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
             <?php echo CHtml::resetButton('Clear'); ?>
-        </div>
-
-        <div class="row button">
             <?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
         </div>
 

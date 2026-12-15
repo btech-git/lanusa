@@ -10,8 +10,9 @@ class ReceiveItemController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('receiveReport') ))
+            if (!(Yii::app()->user->checkAccess('receiveReport'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -25,8 +26,8 @@ class ReceiveItemController extends Controller {
         $branch = isset($_GET['branch']) ? $_GET['branch'] : '';
         $listData = CHtml::listData(Branch::model()->findAll(array('order' => 'name ASC')), 'id', 'name');
 
-        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : '';
-        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : '';
+        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
+        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : date('Y-m-d');
         $pageSize = (isset($_GET['PageSize'])) ? $_GET['PageSize'] : '';
         $currentPage = (isset($_GET['page'])) ? $_GET['page'] : '';
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
@@ -42,9 +43,9 @@ class ReceiveItemController extends Controller {
         );
         $receiveItemSummary->setupFilter($filters);
 
-        if (isset($_GET['SaveExcel']))
+        if (isset($_GET['SaveExcel'])) {
             $this->saveToExcel($receiveItemSummary, $branch, $receiveItemSummary->dataProvider, array('startDate' => $startDate, 'endDate' => $endDate));
-
+        }
 
         $this->render('summary', array(
             'product' => $product,

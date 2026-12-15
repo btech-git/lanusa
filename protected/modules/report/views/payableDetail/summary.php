@@ -20,46 +20,45 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <?php echo CHtml::beginForm(array(''), 'get'); ?>
         <div class="row" style="background-color: #DFDFDF">
             Cabang
-            <?php
-            echo CHtml::dropDownList('BranchId', $branchId,
-                    CHtml::listData(Branch::model()->findAll(), 'id', 'name'),
-                    array(
-                        'empty' => '-Pilih Cabang-',
-                        'onchange' => '
-							$.ajax({
-								type: "POST",
-								url: "' . CController::createUrl('ajaxHtmlSupplier') . '",
-								data: $("#BranchId").serialize(),
-								success: function(html)
-								{
-									$("#supplier_div").html(html);
-								}
-							});
-						'
-            ));
-            ?>				
+            <?php echo CHtml::dropDownList('BranchId', $branchId, CHtml::listData(Branch::model()->findAll(), 'id', 'name'), array(
+                'empty' => '-Pilih Cabang-',
+                'onchange' => '
+                    $.ajax({
+                        type: "POST",
+                        url: "' . CController::createUrl('ajaxHtmlSupplier') . '",
+                        data: $("#BranchId").serialize(),
+                        success: function(html) {
+                            $("#supplier_div").html(html);
+                        }
+                    });
+                '
+            )); ?>
+            
+            Supplier
+            <?php echo CHtml::textField('SupplierName', $supplierName); ?>
+            
         </div>
 
-        <?php
+        <?php /*
         $this->renderPartial('_supplier', array(
             'suppliers' => $suppliers,
             'supplierId' => $supplierId
-        ));
+        )); */
         ?>
 
-            <?php if (TaxConnectionChecking::isCurrentConnectionSecondary()): ?>
+        <?php if (TaxConnectionChecking::isCurrentConnectionSecondary()): ?>
             <div class="row" style="background-color: #DFDFDF">
                 T / NT
-    <?php echo CHtml::activeDropDownlist($purchaseReceipt, 'is_non_tax', array('1' => 'NonTax', '0' => 'Tax'), array('empty' => '-- All --')); ?>
+                <?php echo CHtml::activeDropDownlist($purchaseReceipt, 'is_non_tax', array('1' => 'NonTax', '0' => 'Tax'), array('empty' => '-- All --')); ?>
             </div>
-            <?php endif; ?>
+        <?php endif; ?>
 
         <div class="row">
             Jumlah per Halaman
             <?php echo CHtml::textField('PageSize', '', array('size' => 3)); ?>
 
             Halaman saat ini
-<?php echo CHtml::textField('page', '', array('size' => 3, 'id' => 'CurrentPage')); ?>
+            <?php echo CHtml::textField('page', '', array('size' => 3, 'id' => 'CurrentPage')); ?>
         </div>
 
         <div class="row">
@@ -69,8 +68,8 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
                 'name' => 'StartDate',
                 'options' => array(
                     'dateFormat' => 'yy-mm-dd',
-                    'changeMonth'=>true,
-                    'changeYear'=>true,
+                    'changeMonth' => true,
+                    'changeYear' => true,
                 ),
                 'htmlOptions' => array(
                     'readonly' => true,
@@ -84,8 +83,8 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
                 'name' => 'EndDate',
                 'options' => array(
                     'dateFormat' => 'yy-mm-dd',
-                    'changeMonth'=>true,
-                    'changeYear'=>true,
+                    'changeMonth' => true,
+                    'changeYear' => true,
                 ),
                 'htmlOptions' => array(
                     'readonly' => true,
@@ -95,19 +94,16 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         </div>
 
         <div class="row">
-<?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?>
+            <?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?>
         </div>
 
         <div class="row button">
-        <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
-        <?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
+            <?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
         </div>
 
-        <div class="row button">
-<?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
-        </div>
-
-<?php echo CHtml::endForm(); ?>
+        <?php echo CHtml::endForm(); ?>
 
     </div>
 
@@ -120,18 +116,18 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
 </div>
 
 <div>
-        <?php $this->renderPartial('_summary', array('purchaseReceiptSummary' => $payableDetailSummary, 'branch' => $branch, 'startDate' => $startDate, 'endDate' => $endDate)); ?>
+    <?php $this->renderPartial('_summary', array('purchaseReceiptSummary' => $payableDetailSummary, 'branch' => $branch, 'startDate' => $startDate, 'endDate' => $endDate)); ?>
 </div>
 
 <div class="hide">
     <div class="right">
-<?php
-$this->widget('system.web.widgets.pagers.CLinkPager', array(
-    'itemCount' => $payableDetailSummary->dataProvider->pagination->itemCount,
-    'pageSize' => $payableDetailSummary->dataProvider->pagination->pageSize,
-    'currentPage' => $payableDetailSummary->dataProvider->pagination->getCurrentPage(false),
-));
-?>
+        <?php
+        $this->widget('system.web.widgets.pagers.CLinkPager', array(
+            'itemCount' => $payableDetailSummary->dataProvider->pagination->itemCount,
+            'pageSize' => $payableDetailSummary->dataProvider->pagination->pageSize,
+            'currentPage' => $payableDetailSummary->dataProvider->pagination->getCurrentPage(false),
+        ));
+        ?>
     </div>
     <div class="clear"></div>
 </div>

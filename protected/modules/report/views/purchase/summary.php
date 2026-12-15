@@ -33,13 +33,16 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
                         }
                     });
                 '
-            )); ?>	
+            )); ?>
+            
+            Supplier
+            <?php echo CHtml::textField('SupplierName', $supplierName); ?>
             
             <div id="supplier_div">
-                <?php $this->renderPartial('_supplier', array(
+                <?php /*$this->renderPartial('_supplier', array(
                     'suppliers' => $suppliers,
                     'supplierId' => $supplierId
-                )); ?>
+                ));*/ ?>
             </div>
         </div>
 

@@ -20,31 +20,30 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <?php echo CHtml::beginForm(array(''), 'get'); ?>
         <div class="row" style="background-color: #DFDFDF">
             Cabang
-            <?php
-            echo CHtml::dropDownList('BranchId', $branchId,
-                    CHtml::listData(Branch::model()->findAll(), 'id', 'name'),
-                    array(
-                        'empty' => '-Pilih Cabang-',
-                        'onchange' => '
-							$.ajax({
-								type: "POST",
-								url: "' . CController::createUrl('ajaxHtmlSupplier') . '",
-								data: $("#BranchId").serialize(),
-								success: function(html)
-								{
-									$("#supplier_div").html(html);
-								}
-							});
-						'
-            ));
-            ?>				
+            <?php echo CHtml::dropDownList('BranchId', $branchId, CHtml::listData(Branch::model()->findAll(), 'id', 'name'), array(
+                'empty' => '-Pilih Cabang-',
+                'onchange' => '
+                    $.ajax({
+                        type: "POST",
+                        url: "' . CController::createUrl('ajaxHtmlSupplier') . '",
+                        data: $("#BranchId").serialize(),
+                        success: function(html) {
+                            $("#supplier_div").html(html);
+                        }
+                    });
+                '
+            )); ?>
+            
+            Supplier
+            <?php echo CHtml::textField('SupplierName', $supplierName); ?>
+            
         </div>
 
-        <?php
+        <?php /*
         $this->renderPartial('_supplier', array(
             'suppliers' => $suppliers,
             'supplierId' => $supplierId
-        ));
+        )); */
         ?>
 
         <div class="row">
@@ -52,7 +51,7 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
             <?php echo CHtml::textField('PageSize', '', array('size' => 3)); ?>
 
             Halaman saat ini
-<?php echo CHtml::textField('page', '', array('size' => 3, 'id' => 'CurrentPage')); ?>
+            <?php echo CHtml::textField('page', '', array('size' => 3, 'id' => 'CurrentPage')); ?>
         </div>
 
         <div class="row">
@@ -88,16 +87,13 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         </div>
 
         <div class="row">
-<?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?>
+            <?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?>
         </div>
 
         <div class="row button">
-        <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
-        <?php echo CHtml::resetButton('Clear'); ?>
-        </div>
-
-        <div class="row button">
-<?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
+            <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
+            <?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
         </div>
 
 <?php echo CHtml::endForm(); ?>

@@ -9,11 +9,10 @@ class PurchaseController extends Controller {
     }
 
     public function filterAccess($filterChain) {
-        if ($filterChain->action->id === 'summary'
-                || $filterChain->action->id === 'saveToExcel'
-                || $filterChain->action->id === 'ajaxHtmlSupplier') {
-            if (!(Yii::app()->user->checkAccess('purchaseReport') ))
+        if ($filterChain->action->id === 'summary' || $filterChain->action->id === 'saveToExcel' || $filterChain->action->id === 'ajaxHtmlSupplier') {
+            if (!(Yii::app()->user->checkAccess('purchaseReport') )) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -31,15 +30,16 @@ class PurchaseController extends Controller {
         $currentPage = (isset($_GET['page'])) ? $_GET['page'] : '';
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
         $branchId = (isset($_GET['BranchId'])) ? $_GET['BranchId'] : '';
-        $supplierId = (isset($_GET['SupplierId'])) ? $_GET['SupplierId'] : '';
+//        $supplierId = (isset($_GET['SupplierId'])) ? $_GET['SupplierId'] : '';
+        $supplierName = (isset($_GET['SupplierName'])) ? $_GET['SupplierName'] : '';
 
         $branch = Branch::model()->findByPk($branchId);
 
-        $suppliers = Supplier::model()->findAllByAttributes(array(
-            'branch_id' => $branchId
-        ), array(
-            'order' => 'name ASC'
-        ));
+//        $suppliers = Supplier::model()->findAllByAttributes(array(
+//            'branch_id' => $branchId
+//        ), array(
+//            'order' => 'name ASC'
+//        ));
 
         $purchaseSummary = new PurchaseSummary($purchaseHeader->search());
         $purchaseSummary->setupLoading();
@@ -49,7 +49,7 @@ class PurchaseController extends Controller {
             'startDate' => $startDate,
             'endDate' => $endDate,
             'branchId' => $branchId,
-            'supplierId' => $supplierId
+            'supplierName' => $supplierName
         );
         $purchaseSummary->setupFilter($filters);
 
@@ -64,9 +64,10 @@ class PurchaseController extends Controller {
             'endDate' => $endDate,
             'currentSort' => $currentSort,
             'branchId' => $branchId,
-            'supplierId' => $supplierId,
+//            'supplierId' => $supplierId,
+            'supplierName' => $supplierName,
             'branch' => $branch,
-            'suppliers' => $suppliers
+//            'suppliers' => $suppliers
         ));
     }
 

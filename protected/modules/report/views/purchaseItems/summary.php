@@ -26,6 +26,8 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
             <?php echo CHtml::activeDropDownlist($product, 'category_id', CHtml::listData(Category::model()->findAll(array('order' => 'name ASC')), 'id', 'name'), array('empty' => '-- Semua Kategori --')); ?>
             Ukuran
             <?php echo CHtml::activeTextField($product, 'size'); ?>
+            Cabang
+            <?php echo CHtml::dropDownList('BranchId', $branchId, CHtml::listData(Branch::model()->findAll(), 'id', 'name'), array('empty' => '-Pilih Cabang-')); ?>			
         </div>
 
         <div class="row">
@@ -72,19 +74,9 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
             <?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?>
         </div>
 
-        <div class="row">
-            Cabang
-<?php
-echo CHtml::dropDownList('BranchId', $branchId,
-        CHtml::listData(Branch::model()->findAll(), 'id', 'name'),
-        array('empty' => '-Pilih Cabang-')
-);
-?>				
-        </div>
-
         <div class="row button">
-<?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
-        <?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
+            <?php echo CHtml::resetButton('Clear'); ?>
         </div>
 
         <div class="row button">

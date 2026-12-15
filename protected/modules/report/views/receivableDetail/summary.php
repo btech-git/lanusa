@@ -32,14 +32,18 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
                         }
                     });
                 '
-            )); ?>				
+            )); ?>
+            
+            Customer
+            <?php echo CHtml::textField('CustomerName', $customerName); ?>
+
         </div>
 
-        <?php
+        <?php /*
         $this->renderPartial('_customer', array(
             'customers' => $customers,
             'customerId' => $customerId
-        ));
+        )); */
         ?>
 
         <div class="row">
@@ -89,9 +93,6 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <div class="row button">
             <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
             <?php echo CHtml::resetButton('Clear'); ?>
-        </div>
-
-        <div class="row button">
             <?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
         </div>
 

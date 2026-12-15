@@ -21,22 +21,23 @@
 
         $deliveryHeader = Search::bind(new DeliveryHeader('search'), isset($_GET['DeliveryHeader']) ? $_GET['DeliveryHeader'] : array());
 
-        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : '';
-        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : '';
+        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
+        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : date('Y-m-d');
         $pageSize = (isset($_GET['PageSize'])) ? $_GET['PageSize'] : '';
         $currentPage = (isset($_GET['page'])) ? $_GET['page'] : '';
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
-
+        $customerName = (isset($_GET['CustomerName'])) ? $_GET['CustomerName'] : '';
         $branchId = isset($_GET['BranchId']) ? $_GET['BranchId'] : '';
+        
         $branch = Branch::model()->findByPk($deliveryHeader->branch_id);
-        $customerId = (isset($_GET['CustomerId'])) ? $_GET['CustomerId'] : '';
-        $customers = Customer::model()->findAllByAttributes(
-            array(
-                'branch_id' => $branchId
-            ), array(
-                'order' => 'name ASC'
-            )
-        );
+//        $customerId = (isset($_GET['CustomerId'])) ? $_GET['CustomerId'] : '';
+//        $customers = Customer::model()->findAllByAttributes(
+//            array(
+//                'branch_id' => $branchId
+//            ), array(
+//                'order' => 'name ASC'
+//            )
+//        );
 
         $deliveryOutstandingInvoice = new DeliveryOutstandingInvoice($deliveryHeader->searchByOutstandingInvoiceReport());
         $deliveryOutstandingInvoice->setupLoading();
@@ -46,12 +47,17 @@
             'startDate' => $startDate,
             'endDate' => $endDate,
             'branchId' => $branchId,
-            'customerId' => $customerId
+//            'customerId' => $customerId,
+            'customerName' => $customerName,
         );
         $deliveryOutstandingInvoice->setupFilter($filters);
 
-        if (isset($_GET['SaveExcel']))
-            $this->saveToExcel($deliveryOutstandingInvoice, $branch, $deliveryOutstandingInvoice->dataProvider, array('startDate' => $startDate, 'endDate' => $endDate));
+        if (isset($_GET['SaveExcel'])) {
+            $this->saveToExcel($deliveryOutstandingInvoice, $branch, $deliveryOutstandingInvoice->dataProvider, array(
+                'startDate' => $startDate, 
+                'endDate' => $endDate
+            ));
+        }
 
         $this->render('summary', array(
             'deliveryHeader' => $deliveryHeader,
@@ -61,8 +67,9 @@
             'currentSort' => $currentSort,
             'branch' => $branch,
             'branchId' => $branchId,
-            'customerId' => $customerId,
-            'customers' => $customers
+            'customerName' => $customerName,
+//            'customerId' => $customerId,
+//            'customers' => $customers
         ));
     }
 

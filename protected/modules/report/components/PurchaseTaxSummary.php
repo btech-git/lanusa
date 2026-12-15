@@ -18,7 +18,6 @@ class PurchaseTaxSummary extends CComponent {
             )
         );
 
-        $this->dataProvider->criteria->compare('t.is_inactive', 0);
         $this->dataProvider->criteria->order = array('t.date');
     }
 
@@ -42,7 +41,8 @@ class PurchaseTaxSummary extends CComponent {
 
         $this->dataProvider->criteria->addCondition("purchaseHeader.tax > 0 AND (t.supplier_tax_number IS NOT NULL AND t.supplier_tax_number <> '')");
         $this->dataProvider->criteria->addBetweenCondition('t.date', $startDate, $endDate);
-        $this->dataProvider->criteria->compare('purchaseHeader.supplier_id', $filters['supplierId']);
+//        $this->dataProvider->criteria->compare('purchaseHeader.supplier_id', $filters['supplierId']);
+        $this->dataProvider->criteria->compare('supplier.company', $filters['supplierName'], true);
         $this->dataProvider->criteria->compare('t.branch_id', $filters['branchId']);
         $this->dataProvider->criteria->compare('t.reference', $filters['reference']);
         $this->dataProvider->criteria->compare('t.supplier_tax_number', $filters['taxNumber']);

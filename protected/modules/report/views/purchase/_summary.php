@@ -1,7 +1,7 @@
 <?php
 Yii::app()->clientScript->registerCss('_report', '
-	.width1-1 { width: 20% }
-	.width1-2 { width: 15% }
+	.width1-1 { width: 15% }
+	.width1-2 { width: 10% }
 	.width1-3 { width: 25% }
 	.width1-4 { width: 40% }
 
@@ -46,9 +46,9 @@ Yii::app()->clientScript->registerCss('_report', '
     <?php foreach ($purchaseSummary->dataProvider->data as $header): ?>
         <tr class="items1">
             <td class="width1-1"><?php echo CHtml::encode($header->getCodeNumber(PurchaseHeader::CN_CONSTANT)); ?></td>
-            <td class="width1-2"><?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime($header->date))); ?></td>
-            <td class="width1-3" style="text-align: right"><?php echo CHtml::encode(CHtml::value($header, 'supplier.name')); ?></td>
-            <td class="width1-4" style="text-align: left;"><?php echo nl2br(CHtml::encode(CHtml::value($header, 'note'))); ?></td>
+            <td class="width1-2"><?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMM yyyy', strtotime($header->date))); ?></td>
+            <td class="width1-3"><?php echo CHtml::encode(CHtml::value($header, 'supplier.name')); ?></td>
+            <td class="width1-4"><?php echo nl2br(CHtml::encode(CHtml::value($header, 'note'))); ?></td>
         </tr>
         <tr class="items2">
             <td colspan="4">

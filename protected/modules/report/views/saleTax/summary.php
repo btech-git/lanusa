@@ -44,10 +44,11 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
                         )); ?>
                     </td>
                     <td>
-                        <?php $this->renderPartial('_customer', array(
+                        <?php echo CHtml::textField('CustomerName', $customerName); ?>
+                        <?php /*$this->renderPartial('_customer', array(
                             'customers' => $customers,
                             'customerId' => $customerId
-                        )); ?>
+                        ));*/ ?>
                     </td>
                     <td><?php echo CHtml::textField('PageSize', '', array('size' => 3)); ?></td>
                     <td><?php echo CHtml::textField('page', '', array('size' => 3, 'id' => 'CurrentPage')); ?></td>

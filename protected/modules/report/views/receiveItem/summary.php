@@ -22,8 +22,14 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <div class="row" style="background-color: #DFDFDF">
             Nama Produk
             <?php echo CHtml::activeTextField($product, 'name'); ?>
+            
             Kategori
             <?php echo CHtml::activeDropDownlist($product, 'category_id', CHtml::listData(Category::model()->findAll(array('order' => 'name ASC')), 'id', 'name'), array('empty' => '-- Semua Kategori --')); ?>
+            
+            Cabang
+            <?php echo CHtml::dropDownList('branch', 'id', $listData, array(
+                'empty' => '- Semua Cabang -',
+            )); ?>
         </div>
 
         <div class="row">
@@ -68,15 +74,6 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
 
         <div class="row">
             <?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?>
-        </div>
-
-        <div class="row">
-            Cabang
-<?php
-echo CHtml::dropDownList('branch', 'id', $listData, array(
-    'empty' => '-Pilih Cabang-',
-    'options' => array($branch => array('selected' => TRUE)))); //to preserve the selected value
-?>				
         </div>
 
         <div class="row button">

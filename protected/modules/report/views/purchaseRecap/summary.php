@@ -20,31 +20,36 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <?php echo CHtml::beginForm(array(''), 'get'); ?>
         <div class="row" style="background-color: #DFDFDF">
             Cabang
-            <?php
-            echo CHtml::dropDownList('BranchId', $branchId,
-                    CHtml::listData(Branch::model()->findAll(), 'id', 'name'),
-                    array(
-                        'empty' => '-Pilih Cabang-',
-                        'onchange' => '
-							$.ajax({
-								type: "POST",
-								url: "' . CController::createUrl('ajaxHtmlSupplier') . '",
-								data: $("#BranchId").serialize(),
-								success: function(html)
-								{
-									$("#supplier_div").html(html);
-								}
-							});
-						'
-            ));
-            ?>				
+            <?php echo CHtml::dropDownList('BranchId', $branchId, CHtml::listData(Branch::model()->findAll(), 'id', 'name'), array(
+                'empty' => '-Pilih Cabang-',
+                'onchange' => '
+                    $.ajax({
+                        type: "POST",
+                        url: "' . CController::createUrl('ajaxHtmlSupplier') . '",
+                        data: $("#BranchId").serialize(),
+                        success: function(html) {
+                            $("#supplier_div").html(html);
+                        }
+                    });
+                '
+            )); ?>
+            
+            Supplier
+            <?php echo CHtml::textField('SupplierName', $supplierName); ?>
+            
+            <div id="supplier_div">
+                <?php /*$this->renderPartial('_supplier', array(
+                    'suppliers' => $suppliers,
+                    'supplierId' => $supplierId
+                ));*/ ?>
+            </div>			
         </div>
 
-        <?php
+        <?php /*
         $this->renderPartial('_supplier', array(
             'suppliers' => $suppliers,
             'supplierId' => $supplierId
-        ));
+        ));*/
         ?>
 
         <div class="row">
@@ -52,7 +57,7 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
             <?php echo CHtml::textField('PageSize', '', array('size' => 3)); ?>
 
             Halaman saat ini
-<?php echo CHtml::textField('page', '', array('size' => 3, 'id' => 'CurrentPage')); ?>
+            <?php echo CHtml::textField('page', '', array('size' => 3, 'id' => 'CurrentPage')); ?>
         </div>
 
         <div class="row">
@@ -62,8 +67,8 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
                 'name' => 'StartDate',
                 'options' => array(
                     'dateFormat' => 'yy-mm-dd',
-                    'changeMonth'=>true,
-                    'changeYear'=>true,
+                    'changeMonth' => true,
+                    'changeYear' => true,
                 ),
                 'htmlOptions' => array(
                     'readonly' => true,
@@ -77,8 +82,8 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
                 'name' => 'EndDate',
                 'options' => array(
                     'dateFormat' => 'yy-mm-dd',
-                    'changeMonth'=>true,
-                    'changeYear'=>true,
+                    'changeMonth' => true,
+                    'changeYear' => true,
                 ),
                 'htmlOptions' => array(
                     'readonly' => true,
@@ -88,19 +93,19 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         </div>
 
         <div class="row">
-        <?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?>
+            <?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?>
         </div>
 
         <div class="row button">
-        <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
-        <?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
+            <?php echo CHtml::resetButton('Clear'); ?>
         </div>
 
-<?php echo CHtml::endForm(); ?>
+        <?php echo CHtml::endForm(); ?>
 
-<?php echo CHtml::beginForm(); ?>
-<?php echo CHtml::submitButton('Save To Excel', array('name' => 'SaveToExcel')); ?>
-<?php echo CHtml::endForm(); ?>
+        <?php echo CHtml::beginForm(); ?>
+        <?php echo CHtml::submitButton('Save To Excel', array('name' => 'SaveToExcel')); ?>
+        <?php echo CHtml::endForm(); ?>
 
     </div>
 
@@ -109,24 +114,24 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
     <div class="right"><?php echo ReportHelper::summaryText($purchaseRecapSummary->dataProvider); ?></div>
     <div class="clear"></div>
     <div class="right">
-<?php echo ReportHelper::sortText($purchaseRecapSummary->dataProvider->sort, array('Tanggal', 'Customer')); ?>
+        <?php echo ReportHelper::sortText($purchaseRecapSummary->dataProvider->sort, array('Tanggal', 'Customer')); ?>
     </div>
     <div class="clear"></div>
 </div>
 
 <div>
-        <?php $this->renderPartial('_summary', array('purchaseRecapSummary' => $purchaseRecapSummary, 'branch' => $branch, 'startDate' => $startDate, 'endDate' => $endDate)); ?>
+    <?php $this->renderPartial('_summary', array('purchaseRecapSummary' => $purchaseRecapSummary, 'branch' => $branch, 'startDate' => $startDate, 'endDate' => $endDate)); ?>
 </div>
 
 <div class="hide">
     <div class="right">
-<?php
-$this->widget('system.web.widgets.pagers.CLinkPager', array(
-    'itemCount' => $purchaseRecapSummary->dataProvider->pagination->itemCount,
-    'pageSize' => $purchaseRecapSummary->dataProvider->pagination->pageSize,
-    'currentPage' => $purchaseRecapSummary->dataProvider->pagination->getCurrentPage(false),
-));
-?>
+        <?php
+        $this->widget('system.web.widgets.pagers.CLinkPager', array(
+            'itemCount' => $purchaseRecapSummary->dataProvider->pagination->itemCount,
+            'pageSize' => $purchaseRecapSummary->dataProvider->pagination->pageSize,
+            'currentPage' => $purchaseRecapSummary->dataProvider->pagination->getCurrentPage(false),
+        ));
+        ?>
     </div>
     <div class="clear"></div>
 </div>

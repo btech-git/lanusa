@@ -22,21 +22,20 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <div class="row" style="background-color: #DFDFDF">
             Nama Produk
             <?php echo CHtml::activeTextField($product, 'name'); ?>
+            
             Kategori
-            <?php //echo CHtml::activeDropDownlist($product, 'category_id', CHtml::listData(Category::model()->findAll(), 'id', 'name'), array('empty'=>'-- Semua Kategori --')); ?>
-            <?php
-            echo CHtml::dropDownList('category', 'id', $listDataCategory, array(
+            <?php echo CHtml::dropDownList('category', 'id', $listDataCategory, array(
                 'empty' => '-Pilih Kategori-',
-                'options' => array($category => array('selected' => TRUE)))); //to preserve the selected value
-            ?>		
+                'options' => array($category => array('selected' => TRUE))
+            )); ?>		
         </div>
 
         <div class="row">
             Jumlah per Halaman
-<?php echo CHtml::textField('PageSize', '', array('size' => 3)); ?>
+            <?php echo CHtml::textField('PageSize', '', array('size' => 3)); ?>
 
             Halaman saat ini
-<?php echo CHtml::textField('page', '', array('size' => 3, 'id' => 'CurrentPage')); ?>
+            <?php echo CHtml::textField('page', '', array('size' => 3, 'id' => 'CurrentPage')); ?>
         </div>
 
         <div class="row">
@@ -71,29 +70,15 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
             ?>
         </div>
 
-        <div class="row">
-        <?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?>
-        </div>
-        <!--		
-                        <div class="row">
-                                Cabang
-<?php
-//				echo CHtml::dropDownList('branch', 'id', $listData, array(
-//					'empty' => '-Pilih Cabang-', 
-//					'options' => array($branch => array('selected' => TRUE)))); //to preserve the selected value
-?>				
-                        </div>
-        -->	
+        <div class="row"><?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?></div>
+        
         <div class="row button">
             <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
-<?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
         </div>
 
-        <div class="row button">
-<?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
-        </div>
-
-<?php echo CHtml::endForm(); ?>
+        <?php echo CHtml::endForm(); ?>
 
     </div>
 
@@ -102,24 +87,22 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
     <div class="right"><?php //echo ReportHelper::summaryText($stockSummary->dataProvider);  ?></div>
     <div class="clear"></div>
     <div class="right">
-    <?php echo ReportHelper::sortText($stockSummary->dataProvider->sort, array('Nama Produk', 'Kategori')); ?>
+        <?php echo ReportHelper::sortText($stockSummary->dataProvider->sort, array('Nama Produk', 'Kategori')); ?>
     </div>
     <div class="clear"></div>
 </div>
 
 <div>
-        <?php $this->renderPartial('_summary', array('stockSummary' => $stockSummary, 'startDate' => $startDate, 'endDate' => $endDate)); ?>
+    <?php $this->renderPartial('_summary', array('stockSummary' => $stockSummary, 'startDate' => $startDate, 'endDate' => $endDate)); ?>
 </div>
 
 <div class="hide">
     <div class="right">
-<?php
-$this->widget('system.web.widgets.pagers.CLinkPager', array(
-    'itemCount' => $stockSummary->dataProvider->pagination->itemCount,
-    'pageSize' => $stockSummary->dataProvider->pagination->pageSize,
-    'currentPage' => $stockSummary->dataProvider->pagination->getCurrentPage(false),
-));
-?>
+        <?php $this->widget('system.web.widgets.pagers.CLinkPager', array(
+            'itemCount' => $stockSummary->dataProvider->pagination->itemCount,
+            'pageSize' => $stockSummary->dataProvider->pagination->pageSize,
+            'currentPage' => $stockSummary->dataProvider->pagination->getCurrentPage(false),
+        )); ?>
     </div>
     <div class="clear"></div>
 </div>

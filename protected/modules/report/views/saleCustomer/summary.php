@@ -22,9 +22,6 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <div class="row" style="background-color: #DFDFDF">
             Nama Customer
             <?php echo CHtml::activeTextField($customer, 'name'); ?>
-        </div>
-
-        <div class="row" style="background-color: #DFDFDF">
             Cabang
             <?php
             echo CHtml::dropDownList('branch', 'id', $listData, array(

@@ -2,7 +2,7 @@
 Yii::app()->clientScript->registerCss('_report', '
 	.width1-1 { width: 10% }
 	.width1-2 { width: 5% }
-	.width1-3 { width: 5% }
+	.width1-3 { width: 8% }
 	.width1-4 { width: 5% }
 	.width1-5 { width: 20% }
 	.width1-6 { width: 20% }

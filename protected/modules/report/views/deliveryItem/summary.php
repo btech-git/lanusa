@@ -22,8 +22,12 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <div class="row" style="background-color: #DFDFDF">
             Nama Produk
             <?php echo CHtml::activeTextField($product, 'name'); ?>
+            
             Kategori
             <?php echo CHtml::activeDropDownlist($product, 'category_id', CHtml::listData(Category::model()->findAll(array('order' => 'name ASC')), 'id', 'name'), array('empty' => '-- Semua Kategori --')); ?>
+            
+            Cabang
+            <?php echo CHtml::dropDownList('branch', 'id', $listData, array('empty' => '-Pilih Cabang-',)); ?>
         </div>
 
         <div class="row">
@@ -70,25 +74,13 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
             <?php echo CHtml::hiddenField('sort', '', array('id' => 'CurrentSort')); ?>
         </div>
 
-        <div class="row">
-            Cabang
-<?php
-echo CHtml::dropDownList('branch', 'id', $listData, array(
-    'empty' => '-Pilih Cabang-',
-    'options' => array($branch => array('selected' => TRUE)))); //to preserve the selected value
-?>				
-        </div>
-
         <div class="row button">
             <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
-<?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
         </div>
 
-        <div class="row button">
-<?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
-        </div>
-
-<?php echo CHtml::endForm(); ?>
+        <?php echo CHtml::endForm(); ?>
 
     </div>
 
@@ -97,24 +89,24 @@ echo CHtml::dropDownList('branch', 'id', $listData, array(
     <div class="right"><?php echo ReportHelper::summaryText($deliveryItemSummary->dataProvider); ?></div>
     <div class="clear"></div>
     <div class="right">
-    <?php echo ReportHelper::sortText($deliveryItemSummary->dataProvider->sort, array('Nama Produk', 'Kategori')); ?>
+        <?php echo ReportHelper::sortText($deliveryItemSummary->dataProvider->sort, array('Nama Produk', 'Kategori')); ?>
     </div>
     <div class="clear"></div>
 </div>
 
 <div>
-        <?php $this->renderPartial('_summary', array('deliveryItemSummary' => $deliveryItemSummary, 'branch' => $branch, 'startDate' => $startDate, 'endDate' => $endDate)); ?>
+    <?php $this->renderPartial('_summary', array('deliveryItemSummary' => $deliveryItemSummary, 'branch' => $branch, 'startDate' => $startDate, 'endDate' => $endDate)); ?>
 </div>
 
 <div class="hide">
     <div class="right">
-<?php
-$this->widget('system.web.widgets.pagers.CLinkPager', array(
-    'itemCount' => $deliveryItemSummary->dataProvider->pagination->itemCount,
-    'pageSize' => $deliveryItemSummary->dataProvider->pagination->pageSize,
-    'currentPage' => $deliveryItemSummary->dataProvider->pagination->getCurrentPage(false),
-));
-?>
+        <?php
+        $this->widget('system.web.widgets.pagers.CLinkPager', array(
+            'itemCount' => $deliveryItemSummary->dataProvider->pagination->itemCount,
+            'pageSize' => $deliveryItemSummary->dataProvider->pagination->pageSize,
+            'currentPage' => $deliveryItemSummary->dataProvider->pagination->getCurrentPage(false),
+        ));
+        ?>
     </div>
     <div class="clear"></div>
 </div>

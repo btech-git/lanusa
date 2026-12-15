@@ -9,38 +9,37 @@ class SaleController extends SelectionController {
     }
 
     public function filterAccess($filterChain) {
-        if ($filterChain->action->id === 'summary'
-                || $filterChain->action->id === 'ajaxHtmlCustomer') {
-            if (!(Yii::app()->user->checkAccess('saleReport') ))
+        if ($filterChain->action->id === 'summary' || $filterChain->action->id === 'ajaxHtmlCustomer') {
+            if (!(Yii::app()->user->checkAccess('saleReport') )) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function actionSummary() {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 
         $saleHeader = Search::bind(new SaleHeader('search'), isset($_GET['SaleHeader']) ? $_GET['SaleHeader'] : array());
 
-        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : '';
-        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : '';
+        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
+        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : date('Y-m-d');
         $pageSize = (isset($_GET['PageSize'])) ? $_GET['PageSize'] : '';
         $currentPage = (isset($_GET['page'])) ? $_GET['page'] : '';
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
         $reference = isset($_GET['reference']) ? $_GET['reference'] : '';
-
+        $customerName = (isset($_GET['CustomerName'])) ? $_GET['CustomerName'] : '';
         $branchId = isset($_GET['BranchId']) ? $_GET['BranchId'] : '';
+        
         $branch = Branch::model()->findByPk($branchId);
-        $customerId = isset($_GET['CustomerId']) ? $_GET['CustomerId'] : '';
-        $customers = Customer::model()->findAllByAttributes(
-                array(
-            'branch_id' => $branchId
-                ), array(
-            'order' => 'name ASC'
-                )
-        );
+//        $customerId = isset($_GET['CustomerId']) ? $_GET['CustomerId'] : '';
+//        $customers = Customer::model()->findAllByAttributes(array(
+//            'branch_id' => $branchId
+//        ), array(
+//            'order' => 'name ASC'
+//        ));
 
         $saleSummary = new SaleSummary($saleHeader->search());
         $saleSummary->setupLoading();
@@ -51,31 +50,38 @@ class SaleController extends SelectionController {
             'endDate' => $endDate,
             'branchId' => $branchId,
             'reference' => $reference,
-            'customerId' => $customerId
+//            'customerId' => $customerId,
+            'customerName' => $customerName,
         );
         $saleSummary->setupFilter($filters);
 
-        if (isset($_GET['SaveExcel']))
-            $this->saveToExcel($saleSummary, $branch, $saleSummary->dataProvider, array('startDate' => $startDate, 'endDate' => $endDate));
+        if (isset($_GET['SaveExcel'])) {
+            $this->saveToExcel($saleSummary, $branch, $saleSummary->dataProvider, array(
+                'startDate' => $startDate, 
+                'endDate' => $endDate
+            ));
+        }
 
         $this->render('summary', array(
             'saleHeader' => $saleHeader,
             'saleSummary' => $saleSummary,
-            'customerId' => $customerId,
+//            'customerId' => $customerId,
+            'customerName' => $customerName,
             'branchId' => $branchId,
             'startDate' => $startDate,
             'endDate' => $endDate,
             'currentSort' => $currentSort,
             'branch' => $branch,
-            'customers' => $customers
+//            'customers' => $customers
         ));
     }
 
     protected function reportGrandTotal($dataProvider) {
         $grandTotal = 0.00;
 
-        foreach ($dataProvider->data as $data)
+        foreach ($dataProvider->data as $data) {
             $grandTotal += $data->grandTotal;
+        }
 
         return $grandTotal;
     }
@@ -85,13 +91,11 @@ class SaleController extends SelectionController {
             $customerId = '';
             $branchId = isset($_POST['BranchId']) ? $_POST['BranchId'] : '';
 
-            $customers = Customer::model()->findAllByAttributes(
-                    array(
+            $customers = Customer::model()->findAllByAttributes(array(
                 'branch_id' => $branchId
-                    ), array(
+            ), array(
                 'order' => 'name ASC'
-                    )
-            );
+            ));
 
             $this->renderPartial('_customer', array(
                 'customers' => $customers,

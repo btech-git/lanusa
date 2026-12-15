@@ -9,10 +9,10 @@ class PurchaseRecapController extends SelectionController {
     }
 
     public function filterAccess($filterChain) {
-        if ($filterChain->action->id === 'summary'
-                || $filterChain->action->id === 'ajaxHtmlSupplier') {
-            if (!(Yii::app()->user->checkAccess('purchaseReport') ))
+        if ($filterChain->action->id === 'summary' || $filterChain->action->id === 'ajaxHtmlSupplier') {
+            if (!(Yii::app()->user->checkAccess('purchaseReport') )) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -23,23 +23,24 @@ class PurchaseRecapController extends SelectionController {
 		ini_set('memory_limit', '1024M');
 
         $purchaseHeader = Search::bind(new PurchaseHeader('search'), isset($_GET['PurchaseHeader']) ? $_GET['PurchaseHeader'] : array());
-        $supplierId = isset($_GET['SupplierId']) ? $_GET['SupplierId'] : '';
+//        $supplierId = isset($_GET['SupplierId']) ? $_GET['SupplierId'] : '';
+        $supplierName = (isset($_GET['SupplierName'])) ? $_GET['SupplierName'] : '';
         $branchId = isset($_GET['BranchId']) ? $_GET['BranchId'] : '';
-        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : '';
-        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : '';
+        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
+        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : date('Y-m-d');
         $pageSize = (isset($_GET['PageSize'])) ? $_GET['PageSize'] : '';
         $currentPage = (isset($_GET['page'])) ? $_GET['page'] : '';
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
 
 
         $branch = Branch::model()->findByPk($branchId);
-        $suppliers = Supplier::model()->findAllByAttributes(
-                array(
-            'branch_id' => $branchId
-                ), array(
-            'order' => 'name ASC'
-                )
-        );
+//        $suppliers = Supplier::model()->findAllByAttributes(
+//                array(
+//            'branch_id' => $branchId
+//                ), array(
+//            'order' => 'name ASC'
+//                )
+//        );
 
         $purchaseRecapSummary = new PurchaseRecapSummary($purchaseHeader->search());
         $purchaseRecapSummary->setupLoading();
@@ -49,23 +50,26 @@ class PurchaseRecapController extends SelectionController {
             'startDate' => $startDate,
             'endDate' => $endDate,
             'branchId' => $branchId,
-            'supplierId' => $supplierId
+//            'supplierId' => $supplierId,
+            'supplierName' => $supplierName,
         );
         $purchaseRecapSummary->setupFilter($filters);
 
-        if (isset($_POST['SaveToExcel']))
+        if (isset($_POST['SaveToExcel'])) {
             $this->saveToExcel($purchaseRecapSummary, $startDate, $endDate);
+        }
 
         $this->render('summary', array(
             'purchaseHeader' => $purchaseHeader,
             'purchaseRecapSummary' => $purchaseRecapSummary,
-            'supplierId' => $supplierId,
+//            'supplierId' => $supplierId,
+            'supplierName' => $supplierName,
             'branchId' => $branchId,
             'startDate' => $startDate,
             'endDate' => $endDate,
             'currentSort' => $currentSort,
             'branch' => $branch,
-            'suppliers' => $suppliers
+//            'suppliers' => $suppliers
         ));
     }
 

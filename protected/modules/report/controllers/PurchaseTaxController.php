@@ -23,7 +23,8 @@ class PurchaseTaxController extends SelectionController {
         ini_set('memory_limit', '1024M');
 
         $receiveHeader = Search::bind(new ReceiveHeader('search'), isset($_GET['ReceiveHeader']) ? $_GET['ReceiveHeader'] : array());
-        $supplierId = isset($_GET['SupplierId']) ? $_GET['SupplierId'] : '';
+//        $supplierId = isset($_GET['SupplierId']) ? $_GET['SupplierId'] : '';
+        $supplierName = (isset($_GET['SupplierName'])) ? $_GET['SupplierName'] : '';
         $branchId = isset($_GET['BranchId']) ? $_GET['BranchId'] : '';
         $reference = isset($_GET['Reference']) ? $_GET['Reference'] : '';
         $taxNumber = isset($_GET['TaxNumber']) ? $_GET['TaxNumber'] : '';
@@ -34,11 +35,11 @@ class PurchaseTaxController extends SelectionController {
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
 
         $branch = Branch::model()->findByPk($branchId);
-        $suppliers = Supplier::model()->findAllByAttributes(array(
-            'branch_id' => $branchId
-        ), array(
-            'order' => 'company ASC'
-        ));
+//        $suppliers = Supplier::model()->findAllByAttributes(array(
+//            'branch_id' => $branchId
+//        ), array(
+//            'order' => 'company ASC'
+//        ));
 
         $purchaseRecapSummary = new PurchaseTaxSummary($receiveHeader->search());
         $purchaseRecapSummary->setupLoading();
@@ -49,7 +50,8 @@ class PurchaseTaxController extends SelectionController {
             'endDate' => $endDate,
             'branchId' => $branchId,
             'reference' => $reference,
-            'supplierId' => $supplierId,
+//            'supplierId' => $supplierId,
+            'supplierName' => $supplierName,
             'taxNumber' => $taxNumber,
         );
         $purchaseRecapSummary->setupFilter($filters);
@@ -61,7 +63,8 @@ class PurchaseTaxController extends SelectionController {
         $this->render('summary', array(
             'receiveHeader' => $receiveHeader,
             'purchaseRecapSummary' => $purchaseRecapSummary,
-            'supplierId' => $supplierId,
+//            'supplierId' => $supplierId,
+            'supplierName' => $supplierName,
             'branchId' => $branchId,
             'reference' => $reference,
             'taxNumber' => $taxNumber,
@@ -69,7 +72,7 @@ class PurchaseTaxController extends SelectionController {
             'endDate' => $endDate,
             'currentSort' => $currentSort,
             'branch' => $branch,
-            'suppliers' => $suppliers
+//            'suppliers' => $suppliers
         ));
     }
 

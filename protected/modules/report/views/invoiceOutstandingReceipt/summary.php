@@ -20,35 +20,35 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <?php echo CHtml::beginForm(array(''), 'get'); ?>
         <div class="row" style="background-color: #DFDFDF">
             Cabang
-            <?php
-            echo CHtml::dropDownList('BranchId', $branchId, CHtml::listData(Branch::model()->findAll(), 'id', 'name'),
-                    array(
-                        'empty' => '-Pilih Cabang-',
-                        'onchange' => '
-                        $.ajax({
-                            type: "POST",
-                            url: "' . CController::createUrl('ajaxHtmlCustomer') . '",
-                            data: $("#BranchId").serialize(),
-                            success: function(html)
-                            {
-                                $("#customer_div").html(html);
-                            }
-                        });
-                    '
-            ));
-            ?>
+            <?php echo CHtml::dropDownList('BranchId', $branchId, CHtml::listData(Branch::model()->findAll(), 'id', 'name'), array(
+                'empty' => '-Semua Cabang-',
+                'onchange' => '
+                    $.ajax({
+                        type: "POST",
+                        url: "' . CController::createUrl('ajaxHtmlCustomer') . '",
+                        data: $("#BranchId").serialize(),
+                        success: function(html) {
+                            $("#customer_div").html(html);
+                        }
+                    });
+                '
+            )); ?>
+            
+            Customer
+            <?php echo CHtml::textField('CustomerName', $customerName); ?>
+
         </div>
 
-        <?php
+        <?php /*
         $this->renderPartial('_customer', array(
             'customers' => $customers,
             'customerId' => $customerId
-        ));
+        )); */
         ?>
 
         <div class="row">
             Jumlah per Halaman
-<?php echo CHtml::textField('PageSize', '', array('size' => 3)); ?>
+            <?php echo CHtml::textField('PageSize', '', array('size' => 3)); ?>
 
             Halaman saat ini
             <?php echo CHtml::textField('page', '', array('size' => 3, 'id' => 'CurrentPage')); ?>
@@ -61,8 +61,8 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
                 'name' => 'StartDate',
                 'options' => array(
                     'dateFormat' => 'yy-mm-dd',
-                    'changeMonth'=>true,
-                    'changeYear'=>true,
+                    'changeMonth' => true,
+                    'changeYear' => true,
                 ),
                 'htmlOptions' => array(
                     'readonly' => true,
@@ -76,8 +76,8 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
                 'name' => 'EndDate',
                 'options' => array(
                     'dateFormat' => 'yy-mm-dd',
-                    'changeMonth'=>true,
-                    'changeYear'=>true,
+                    'changeMonth' => true,
+                    'changeYear' => true,
                 ),
                 'htmlOptions' => array(
                     'readonly' => true,
@@ -91,40 +91,37 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         </div>
 
         <div class="row button">
-        <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
-<?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
+            <?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
         </div>
 
-        <div class="row button">
-<?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
-        </div>
-
-    <?php echo CHtml::endForm(); ?>
+        <?php echo CHtml::endForm(); ?>
     </div>
     <hr />
     <div class="clear"></div>
 </div>
 
 <div>
-<?php
-$this->renderPartial('_summary', array(
-    'invoiceOutstandingReceipt' => $invoiceOutstandingReceipt,
-    'branch' => $branch,
-    'startDate' => $startDate,
-    'endDate' => $endDate
-));
-?>
+    <?php
+    $this->renderPartial('_summary', array(
+        'invoiceOutstandingReceipt' => $invoiceOutstandingReceipt,
+        'branch' => $branch,
+        'startDate' => $startDate,
+        'endDate' => $endDate
+    ));
+    ?>
 </div>
 
 <div class="hide">
     <div class="right">
-<?php
-$this->widget('system.web.widgets.pagers.CLinkPager', array(
-    'itemCount' => $invoiceOutstandingReceipt->dataProvider->pagination->itemCount,
-    'pageSize' => $invoiceOutstandingReceipt->dataProvider->pagination->pageSize,
-    'currentPage' => $invoiceOutstandingReceipt->dataProvider->pagination->getCurrentPage(false),
-));
-?>
+        <?php
+        $this->widget('system.web.widgets.pagers.CLinkPager', array(
+            'itemCount' => $invoiceOutstandingReceipt->dataProvider->pagination->itemCount,
+            'pageSize' => $invoiceOutstandingReceipt->dataProvider->pagination->pageSize,
+            'currentPage' => $invoiceOutstandingReceipt->dataProvider->pagination->getCurrentPage(false),
+        ));
+        ?>
     </div>
     <div class="clear"></div>
 </div>

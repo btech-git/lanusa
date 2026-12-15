@@ -22,11 +22,9 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <div class="row" style="background-color: #DFDFDF">
             Gudang Asal
             <?php echo CHtml::activeDropDownlist($transferHeader, 'warehouse_id_from', CHtml::listData(Warehouse::model()->findAll(), 'id', 'name'), array('empty' => '-- Semua Gudang --')); ?>
-        </div>
-
-        <div class="row" style="background-color: #DFDFDF">
-            T / NT
-            <?php echo CHtml::activeDropDownlist($transferHeader, 'is_non_tax', array('1' => 'NonTax', '0' => 'Tax'), array('empty' => '-- All --')); ?>
+            
+            Cabang
+            <?php echo CHtml::dropDownList('branch', 'id', $listData, array('empty' => '-Semua Cabang-',)); ?>				
         </div>
 
         <div class="row">
@@ -70,12 +68,6 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         </div>
 
         <div class="row">
-            Cabang
-<?php
-echo CHtml::dropDownList('branch', 'id', $listData, array(
-    'empty' => '-Pilih Cabang-',
-    'options' => array($branch => array('selected' => TRUE)))); //to preserve the selected value
-?>				
         </div>
 
         <div class="row">
@@ -94,15 +86,12 @@ echo CHtml::dropDownList('branch', 'id', $listData, array(
                         </div>
         -->
         <div class="row button">
-<?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
-        <?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::submitButton('Show', array('onclick' => '$("#CurrentSort").val(""); return true;')); ?>
+            <?php echo CHtml::resetButton('Clear'); ?>
+            <?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
         </div>
 
-        <div class="row button">
-<?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
-        </div>
-
-<?php echo CHtml::endForm(); ?>
+        <?php echo CHtml::endForm(); ?>
 
     </div>
 
@@ -111,24 +100,22 @@ echo CHtml::dropDownList('branch', 'id', $listData, array(
     <div class="right"><?php echo ReportHelper::summaryText($transferSummary->dataProvider); ?></div>
     <div class="clear"></div>
     <div class="right">
-    <?php echo ReportHelper::sortText($transferSummary->dataProvider->sort, array('Tanggal', 'Gudang')); ?>
+        <?php echo ReportHelper::sortText($transferSummary->dataProvider->sort, array('Tanggal', 'Gudang')); ?>
     </div>
     <div class="clear"></div>
 </div>
 
 <div>
-        <?php $this->renderPartial('_summary', array('transferSummary' => $transferSummary, 'branch' => $branch, 'startDate' => $startDate, 'endDate' => $endDate)); ?>
+    <?php $this->renderPartial('_summary', array('transferSummary' => $transferSummary, 'branch' => $branch, 'startDate' => $startDate, 'endDate' => $endDate)); ?>
 </div>
 
 <div class="hide">
     <div class="right">
-<?php
-$this->widget('system.web.widgets.pagers.CLinkPager', array(
-    'itemCount' => $transferSummary->dataProvider->pagination->itemCount,
-    'pageSize' => $transferSummary->dataProvider->pagination->pageSize,
-    'currentPage' => $transferSummary->dataProvider->pagination->getCurrentPage(false),
-));
-?>
+        <?php $this->widget('system.web.widgets.pagers.CLinkPager', array(
+            'itemCount' => $transferSummary->dataProvider->pagination->itemCount,
+            'pageSize' => $transferSummary->dataProvider->pagination->pageSize,
+            'currentPage' => $transferSummary->dataProvider->pagination->getCurrentPage(false),
+        )); ?>
     </div>
     <div class="clear"></div>
 </div>

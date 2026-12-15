@@ -9,37 +9,38 @@ class DeliveryController extends SelectionController {
     }
 
     public function filterAccess($filterChain) {
-        if ($filterChain->action->id === 'summary'
-                || $filterChain->action->id === 'ajaxHtmlCustomer') {
-            if (!(Yii::app()->user->checkAccess('deliveryReport') ))
+        if ($filterChain->action->id === 'summary' || $filterChain->action->id === 'ajaxHtmlCustomer') {
+            if (!(Yii::app()->user->checkAccess('deliveryReport') )) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function actionSummary() {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 
         $deliveryHeader = Search::bind(new DeliveryHeader('search'), isset($_GET['DeliveryHeader']) ? $_GET['DeliveryHeader'] : array());
 
-        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : '';
-        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : '';
+        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
+        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : date('Y-m-d');
         $pageSize = (isset($_GET['PageSize'])) ? $_GET['PageSize'] : '';
         $currentPage = (isset($_GET['page'])) ? $_GET['page'] : '';
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
-
+        $customerName = (isset($_GET['CustomerName'])) ? $_GET['CustomerName'] : '';
         $branchId = isset($_GET['BranchId']) ? $_GET['BranchId'] : '';
+        
         $branch = Branch::model()->findByPk($branchId);
-        $customerId = (isset($_GET['CustomerId'])) ? $_GET['CustomerId'] : '';
-        $customers = Customer::model()->findAllByAttributes(
-                array(
-            'branch_id' => $branchId
-                ), array(
-            'order' => 'name ASC'
-                )
-        );
+//        $customerId = (isset($_GET['CustomerId'])) ? $_GET['CustomerId'] : '';
+//        $customers = Customer::model()->findAllByAttributes(
+//                array(
+//            'branch_id' => $branchId
+//                ), array(
+//            'order' => 'name ASC'
+//                )
+//        );
 
         $deliverySummary = new DeliverySummary($deliveryHeader->search());
         $deliverySummary->setupLoading();
@@ -49,12 +50,13 @@ class DeliveryController extends SelectionController {
             'startDate' => $startDate,
             'endDate' => $endDate,
             'branchId' => $branchId,
-            'customerId' => $customerId
+            'customerName' => $customerName,
         );
         $deliverySummary->setupFilter($filters);
 
-        if (isset($_GET['SaveExcel']))
+        if (isset($_GET['SaveExcel'])) {
             $this->saveToExcel($deliverySummary, $branch, $deliverySummary->dataProvider, array('startDate' => $startDate, 'endDate' => $endDate));
+        }
 
 
         $this->render('summary', array(
@@ -65,8 +67,9 @@ class DeliveryController extends SelectionController {
             'currentSort' => $currentSort,
             'branchId' => $branchId,
             'branch' => $branch,
-            'customerId' => $customerId,
-            'customers' => $customers
+            'customerName' => $customerName,
+//            'customerId' => $customerId,
+//            'customers' => $customers
         ));
     }
 

@@ -42,11 +42,10 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
 
         <div id="customer_div" class="row" style="background-color: #DFDFDF">
             Customer
-            <?php
-            echo CHtml::activeDropDownlist($saleInvoice, 'customerId',
-                    CHtml::listData(Customer::model()->findAll(array('order' => 'name ASC')), 'id', 'company'),
-                    array('empty' => '-- Semua Customer --'));
-            ?>
+            <?php /*echo CHtml::activeDropDownlist($saleInvoice, 'customerId',
+            CHtml::listData(Customer::model()->findAll(array('order' => 'name ASC')), 'id', 'company'),
+            array('empty' => '-- Semua Customer --'));*/ ?>
+            <?php echo CHtml::textField('CustomerName', $customerName); ?>
         </div>
 
         <div class="row">

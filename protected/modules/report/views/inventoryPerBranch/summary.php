@@ -22,11 +22,10 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <div class="row" style="background-color: #DFDFDF">
             Nama Produk
             <?php echo CHtml::activeTextField($product, 'name'); ?>
+            
             Ukuran
             <?php echo CHtml::activeTextField($product, 'size'); ?>
-        </div>
-
-        <div class="row" style="background-color: #DFDFDF">
+            
             Cabang
             <?php echo CHtml::dropDownList('BranchId', $branchId, CHtml::listData(Branch::model()->findAll(), 'id', 'name')); ?>	
         </div>

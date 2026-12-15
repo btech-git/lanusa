@@ -9,37 +9,38 @@ class PurchasePaymentController extends Controller {
     }
 
     public function filterAccess($filterChain) {
-        if ($filterChain->action->id === 'summary'
-                || $filterChain->action->id === 'ajaxHtmlSupplier') {
-            if (!(Yii::app()->user->checkAccess('purchasePaymentReport') ))
+        if ($filterChain->action->id === 'summary' || $filterChain->action->id === 'ajaxHtmlSupplier') {
+            if (!(Yii::app()->user->checkAccess('purchasePaymentReport'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function actionSummary() {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 
         $purchasePaymentHeader = Search::bind(new PurchasePaymentHeader('search'), isset($_GET['PurchasePaymentHeader']) ? $_GET['PurchasePaymentHeader'] : array());
-        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : '';
-        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : '';
+        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
+        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : date('Y-m-d');
         $pageSize = (isset($_GET['PageSize'])) ? $_GET['PageSize'] : '';
         $currentPage = (isset($_GET['page'])) ? $_GET['page'] : '';
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
-
+        $supplierName = (isset($_GET['SupplierName'])) ? $_GET['SupplierName'] : '';
         $branchId = (isset($_GET['BranchId'])) ? $_GET['BranchId'] : '';
+        
         $branch = Branch::model()->findByPk($branchId);
 
-        $supplierId = (isset($_GET['SupplierId'])) ? $_GET['SupplierId'] : '';
-        $suppliers = Supplier::model()->findAllByAttributes(
-            array(
-                'branch_id' => $branchId
-            ), array(
-                'order' => 'name ASC'
-            )
-        );
+//        $supplierId = (isset($_GET['SupplierId'])) ? $_GET['SupplierId'] : '';
+//        $suppliers = Supplier::model()->findAllByAttributes(
+//            array(
+//                'branch_id' => $branchId
+//            ), array(
+//                'order' => 'name ASC'
+//            )
+//        );
 
         $purchasePaymentSummary = new PurchasePaymentSummary($purchasePaymentHeader->search());
         $purchasePaymentSummary->setupLoading();
@@ -49,12 +50,16 @@ class PurchasePaymentController extends Controller {
             'startDate' => $startDate,
             'endDate' => $endDate,
             'branchId' => $branchId,
-            'supplierId' => $supplierId
+            'supplierName' => $supplierName
         );
         $purchasePaymentSummary->setupFilter($filters);
 
-        if (isset($_GET['SaveExcel']))
-            $this->saveToExcel($purchasePaymentSummary, $branch, $purchasePaymentSummary->dataProvider, array('startDate' => $startDate, 'endDate' => $endDate));
+        if (isset($_GET['SaveExcel'])) {
+            $this->saveToExcel($purchasePaymentSummary, $branch, $purchasePaymentSummary->dataProvider, array(
+                'startDate' => $startDate, 
+                'endDate' => $endDate
+            ));
+        }
 
         $this->render('summary', array(
             'purchasePaymentHeader' => $purchasePaymentHeader,
@@ -64,16 +69,18 @@ class PurchasePaymentController extends Controller {
             'currentSort' => $currentSort,
             'branchId' => $branchId,
             'branch' => $branch,
-            'supplierId' => $supplierId,
-            'suppliers' => $suppliers
+            'supplierName' => $supplierName,
+//            'supplierId' => $supplierId,
+//            'suppliers' => $suppliers
         ));
     }
 
     protected function reportGrandTotal($dataProvider) {
         $grandTotal = 0.00;
 
-        foreach ($dataProvider->data as $data)
+        foreach ($dataProvider->data as $data) {
             $grandTotal += $data->amountPaid;
+        }
 
         return $grandTotal;
     }
@@ -81,8 +88,9 @@ class PurchasePaymentController extends Controller {
     protected function reportTotalReceipt($dataProvider) {
         $grandTotal = 0.00;
 
-        foreach ($dataProvider->data as $data)
+        foreach ($dataProvider->data as $data) {
             $grandTotal += $data->totalPurchase;
+        }
 
         return $grandTotal;
     }

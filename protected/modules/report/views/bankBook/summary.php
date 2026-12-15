@@ -34,12 +34,13 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
                     });
                 '
             )); ?>
-        </div>   
+            
+            <?php $this->renderPartial('_account', array(
+                'accounts' => $accounts,
+                'accountId' => $accountId
+            )); ?>
 
-        <?php $this->renderPartial('_account', array(
-            'accounts' => $accounts,
-            'accountId' => $accountId
-        )); ?>
+        </div>   
 
         <div class="row">
             Jumlah per Halaman
@@ -80,9 +81,6 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
         <div class="row button">
             <?php echo CHtml::submitButton('Show'); ?>
             <?php echo CHtml::resetButton('Clear'); ?>
-        </div>
-
-        <div class="row button">
             <?php echo CHtml::submitButton('Save to Excel', array('name' => 'SaveExcel')); ?>
         </div>
 

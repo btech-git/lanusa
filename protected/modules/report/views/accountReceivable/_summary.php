@@ -43,7 +43,7 @@ Yii::app()->clientScript->registerCss('_report', '
         <tr class="items1">
             <td class="width1-1"><?php echo CHtml::encode(isset($header) ? $header->getCodeNumber(SaleInvoice::CN_CONSTANT) : ''); ?></td>
             <td class="width1-2" style="text-align: center"><?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime($header->date))); ?></td>
-            <td class="width1-3"><?php echo CHtml::encode(CHtml::value($header, 'customer.company')); ?></td>
+            <td class="width1-3"><?php echo CHtml::encode(CHtml::value($header, 'deliveryHeader.saleHeader.customer.company')); ?></td>
             <td class="width1-4" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($header, 'totalSale'))); ?></td>
         </tr>
         <tr class="items2">
@@ -68,7 +68,9 @@ Yii::app()->clientScript->registerCss('_report', '
         <td class="width1-1" style="border-top: 1px solid"></td>
         <td class="width1-2" style="border-top: 1px solid"></td>
         <td class="width2-3" style="border-top: 1px solid; font-weight: bold; text-align: right">TOTAL HUTANG</td>
-        <td class="width2-4" style="border-top: 1px solid; font-weight: bold; text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', floor($this->reportTotalPayable($agingPayableSummary->dataProvider)))); ?></td>
+        <td class="width2-4" style="border-top: 1px solid; font-weight: bold; text-align: right">
+            <?php //echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', floor($this->reportTotalPayable($agingPayableSummary->dataProvider)))); ?>
+        </td>
     </tr>
 </table>			
 

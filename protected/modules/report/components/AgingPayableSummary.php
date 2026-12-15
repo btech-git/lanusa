@@ -13,19 +13,6 @@ class AgingPayableSummary extends CComponent {
             'supplier:resetScope',
             'branch:resetScope',
         );
-        $this->dataProvider->criteria->compare('t.is_inactive', 0);
-//		$dataProvider->criteria->addCondition(SqlViewGenerator::agingPayable());
-//		$dataProvider->criteria->compare('purchaseHeader.supplier_id', $supplierId);
-//		$dataProvider->criteria->join = "INNER JOIN " . PurchaseHeader::model()->tableName() . " purchaseHeader ON purchaseHeader.id = t.purchase_header_id INNER JOIN " . Supplier::model()->tableName() . " supplier ON purchaseHeader.supplier_id = supplier.id
-//										LEFT OUTER JOIN ". PurchaseReceiptDetail::model()->tableName() ." purchaseReceiptDetail ON t.id = purchaseReceiptDetail.purchase_invoice_id ";
-//			'purchaseReceiptDetails:resetScope'=>array(
-//				'with'=>array('purchaseReceiptHeader:resetScope'),
-//			),
-//			'purchaseInvoiceDetails:resetScope'=>array(
-//				'with' => array('purchaseHeader:resetScope'),
-//			),
-//			'supplier:resetScope',
-//		);
     }
 
     public function setupPaging($pageSize, $currentPage) {
@@ -42,11 +29,13 @@ class AgingPayableSummary extends CComponent {
         $this->dataProvider->criteria->order = $this->dataProvider->sort->orderBy;
     }
 
-    public function setupFilter($startDate, $endDate) {
-        $startDate = (empty($startDate)) ? date('Y-m-d') : $startDate;
-        $endDate = (empty($endDate)) ? date('Y-m-d') : $endDate;
+    public function setupFilter($startDate, $endDate, $supplierName) {
         $this->dataProvider->criteria->addBetweenCondition('t.date', $startDate, $endDate);
-//		$this->dataProvider->criteria->compare('supplier_id', $supplierId);
+        $this->dataProvider->criteria->compare('t.is_inactive', 0);
+        if (!empty($supplierName)) {
+            $this->dataProvider->criteria->addCondition('supplier.company LIKE :supplier_name');
+            $this->dataProvider->criteria->params[':supplier_name'] = "%{$supplierName}%";
+        }
     }
 
     public function setupBranch($branch) {
@@ -56,8 +45,9 @@ class AgingPayableSummary extends CComponent {
     public function getGrandTotal() {
         $grandTotal = 0.00;
 
-        foreach ($this->dataProvider->data as $data)
+        foreach ($this->dataProvider->data as $data) {
             $grandTotal += $data->grandTotal;
+        }
 
         return $grandTotal;
     }

@@ -35,12 +35,11 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
                         }
                     });
                 '
-            )); ?>				
-        </div>
-
-        <div id="supplier_div" class="row" style="background-color: #DFDFDF">
+            )); ?>	
+            
             Supplier
-            <?php echo CHtml::activeDropDownlist($purchaseInvoice, 'supplier_id', CHtml::listData(Supplier::model()->findAll(array('order' => 'name ASC')), 'id', 'company'), array('empty' => '-- Semua Supplier --')); ?>
+            <?php echo CHtml::textField('SupplierName', $supplierName); ?>
+            <?php //echo CHtml::activeDropDownlist($purchaseInvoice, 'supplier_id', CHtml::listData(Supplier::model()->findAll(array('order' => 'name ASC')), 'id', 'company'), array('empty' => '-- Semua Supplier --')); ?>
         </div>
 
         <div class="row">

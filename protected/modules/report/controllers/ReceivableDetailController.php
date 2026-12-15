@@ -10,8 +10,9 @@ class ReceivableDetailController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary' || $filterChain->action->id === 'ajaxHtmlCustomer') {
-            if (!(Yii::app()->user->checkAccess('receivableReport') ))
+            if (!(Yii::app()->user->checkAccess('receivableReport') )) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -28,17 +29,18 @@ class ReceivableDetailController extends Controller {
         $pageSize = (isset($_GET['PageSize'])) ? $_GET['PageSize'] : '';
         $currentPage = (isset($_GET['page'])) ? $_GET['page'] : '';
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
-
+        $customerName = (isset($_GET['CustomerName'])) ? $_GET['CustomerName'] : '';
         $branchId = isset($_GET['BranchId']) ? $_GET['BranchId'] : '';
+        
         $branch = Branch::model()->findByPk($branchId);
-        $customerId = (isset($_GET['CustomerId'])) ? $_GET['CustomerId'] : '';
-        $customers = Customer::model()->findAllByAttributes(
-            array(
-                'branch_id' => $branchId
-            ), array(
-                'order' => 'name ASC'
-            )
-        );
+//        $customerId = (isset($_GET['CustomerId'])) ? $_GET['CustomerId'] : '';
+//        $customers = Customer::model()->findAllByAttributes(
+//            array(
+//                'branch_id' => $branchId
+//            ), array(
+//                'order' => 'name ASC'
+//            )
+//        );
 
         $receivableDetailSummary = new ReceivableDetailSummary($saleReceipt->search());
         $receivableDetailSummary->setupLoading();
@@ -48,7 +50,8 @@ class ReceivableDetailController extends Controller {
             'startDate' => $startDate,
             'endDate' => $endDate,
             'branchId' => $branchId,
-            'customerId' => $customerId
+            'customerName' => $customerName,
+//            'customerId' => $customerId
         );
         $receivableDetailSummary->setupFilter($filters);
 
@@ -64,8 +67,9 @@ class ReceivableDetailController extends Controller {
             'currentSort' => $currentSort,
             'branchId' => $branchId,
             'branch' => $branch,
-            'customerId' => $customerId,
-            'customers' => $customers
+            'customerName' => $customerName,
+//            'customerId' => $customerId,
+//            'customers' => $customers
         ));
     }
 

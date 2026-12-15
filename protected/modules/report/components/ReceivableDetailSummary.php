@@ -33,13 +33,11 @@ class ReceivableDetailSummary extends CComponent {
     }
 
     public function setupFilter(array $filters) {
-        $startDate = (empty($filters['startDate'])) ? date('Y-m-d') : $filters['startDate'];
-        $endDate = (empty($filters['endDate'])) ? date('Y-m-d') : $filters['endDate'];
 
-        $this->dataProvider->criteria->addBetweenCondition('t.date', $startDate, $endDate);
+        $this->dataProvider->criteria->addBetweenCondition('t.date', $filters['startDate'], $filters['endDate']);
         $this->dataProvider->criteria->addCondition('t.grand_total - t.total_payment > 100');
-        $this->dataProvider->criteria->compare('t.customer_id', $filters['customerId']);
+        $this->dataProvider->criteria->compare('customer.company', $filters['customerName'], true);
+//        $this->dataProvider->criteria->compare('t.customer_id', $filters['customerId']);
         $this->dataProvider->criteria->compare('t.branch_id', $filters['branchId']);
-        $this->dataProvider->criteria->compare('t.is_inactive', 0);
     }
 }

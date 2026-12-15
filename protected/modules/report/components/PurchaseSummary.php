@@ -35,12 +35,11 @@ class PurchaseSummary extends CComponent {
     }
 
     public function setupFilter(array $filters) {
-        $startDate = (empty($filters['startDate'])) ? date('Y-m-d') : $filters['startDate'];
-        $endDate = (empty($filters['endDate'])) ? date('Y-m-d') : $filters['endDate'];
 
-        $this->dataProvider->criteria->addBetweenCondition('t.date', $startDate, $endDate);
-        $this->dataProvider->criteria->compare('t.supplier_id', $filters['supplierId']);
+        $this->dataProvider->criteria->addBetweenCondition('t.date', $filters['startDate'], $filters['endDate']);
+//        $this->dataProvider->criteria->compare('t.supplier_id', $filters['supplierId']);
         $this->dataProvider->criteria->compare('t.branch_id', $filters['branchId']);
+        $this->dataProvider->criteria->compare('supplier.company', $filters['supplierName'], true);
     }
 
     public function getGrandTotal() {

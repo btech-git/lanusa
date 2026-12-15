@@ -9,10 +9,10 @@ class SalePaymentController extends Controller {
     }
 
     public function filterAccess($filterChain) {
-        if ($filterChain->action->id === 'summary'
-                || $filterChain->action->id === 'ajaxHtmlCustomer') {
-            if (!(Yii::app()->user->checkAccess('salePaymentReport') ))
+        if ($filterChain->action->id === 'summary') {
+            if (!(Yii::app()->user->checkAccess('salePaymentReport'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -21,8 +21,9 @@ class SalePaymentController extends Controller {
     protected function reportGrandTotal($dataProvider) {
         $grandTotal = 0.00;
 
-        foreach ($dataProvider->data as $data)
+        foreach ($dataProvider->data as $data) {
             $grandTotal += $data->amountPaid;
+        }
 
         return $grandTotal;
     }
@@ -30,33 +31,35 @@ class SalePaymentController extends Controller {
     protected function reportTotalReceipt($dataProvider) {
         $grandTotal = 0.00;
 
-        foreach ($dataProvider->data as $data)
+        foreach ($dataProvider->data as $data) {
             $grandTotal += $data->totalSale;
+        }
 
         return $grandTotal;
     }
 
     public function actionSummary() {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 
         $salePaymentHeader = Search::bind(new SalePaymentHeader('search'), isset($_GET['SalePaymentHeader']) ? $_GET['SalePaymentHeader'] : array());
 
-        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : '';
-        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : '';
+        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
+        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : date('Y-m-d');
         $pageSize = (isset($_GET['PageSize'])) ? $_GET['PageSize'] : '';
         $currentPage = (isset($_GET['page'])) ? $_GET['page'] : '';
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
-
+        $customerName = (isset($_GET['CustomerName'])) ? $_GET['CustomerName'] : '';
         $branchId = isset($_GET['BranchId']) ? $_GET['BranchId'] : '';
+        
         $branch = Branch::model()->findByPk($branchId);
-        $customerId = (isset($_GET['CustomerId'])) ? $_GET['CustomerId'] : '';
-        $customers = Customer::model()->findAllByAttributes(array(
-            'branch_id' => $branchId
-        ), array(
-            'order' => 'name ASC'
-        )
-        );
+//        $customerId = (isset($_GET['CustomerId'])) ? $_GET['CustomerId'] : '';
+//        $customers = Customer::model()->findAllByAttributes(array(
+//            'branch_id' => $branchId
+//        ), array(
+//            'order' => 'name ASC'
+//        ));
+        
         $salePaymentSummary = new SalePaymentSummary($salePaymentHeader->search());
         $salePaymentSummary->setupLoading();
         $salePaymentSummary->setupPaging($pageSize, $currentPage);
@@ -65,12 +68,16 @@ class SalePaymentController extends Controller {
             'startDate' => $startDate,
             'endDate' => $endDate,
             'branchId' => $branchId,
-            'customerId' => $customerId
+            'customerName' => $customerName,
         );
         $salePaymentSummary->setupFilter($filters);
 
-        if (isset($_GET['SaveExcel']))
-            $this->saveToExcel($salePaymentSummary, $branch, $salePaymentSummary->dataProvider, array('startDate' => $startDate, 'endDate' => $endDate));
+        if (isset($_GET['SaveExcel'])) {
+            $this->saveToExcel($salePaymentSummary, $branch, $salePaymentSummary->dataProvider, array(
+                'startDate' => $startDate, 
+                'endDate' => $endDate
+            ));
+        }
 
         $this->render('summary', array(
             'salePaymentHeader' => $salePaymentHeader,
@@ -80,8 +87,9 @@ class SalePaymentController extends Controller {
             'currentSort' => $currentSort,
             'branchId' => $branchId,
             'branch' => $branch,
-            'customerId' => $customerId,
-            'customers' => $customers
+            'customerName' => $customerName,
+//            'customerId' => $customerId,
+//            'customers' => $customers
         ));
     }
 

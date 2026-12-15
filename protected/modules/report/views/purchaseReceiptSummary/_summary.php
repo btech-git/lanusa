@@ -1,14 +1,13 @@
 <?php
 Yii::app()->clientScript->registerCss('_report', '
-	.width1-1 { width: 15% }
-	.width1-2 { width: 15% }
+	.width1-1 { width: 10% }
+	.width1-2 { width: 10% }
 	.width1-3 { width: 30% }
-	.width1-4 { width: 40% }
-
+	.width1-4 { width: 50% }
 
 	.width2-1 { width: 17% }
 	.width2-2 { width: 17% }
-    .width2-3 { width: 17% }
+        .width2-3 { width: 17% }
 	.width2-4 { width: 17% }
 	.width2-5 { width: 32% }
 ');
@@ -82,7 +81,7 @@ Yii::app()->clientScript->registerCss('memo', '
             <td class="width1-1" style="text-align: center"><?php echo CHtml::encode($header->getCodeNumber(PurchaseReceiptHeader::CN_CONSTANT)); ?></td>
             <td class="width1-2" style="text-align: center"><?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime($header->date))); ?></td>
             <td class="width1-3" style="text-align: center"><?php echo CHtml::encode(CHtml::value($header, 'supplier.company')); ?></td>
-            <td class="width1-4" style="text-align: left"><?php echo nl2br(CHtml::encode(CHtml::value($header, 'note'))); ?></td>
+            <td class="width1-4"><?php echo nl2br(CHtml::encode(CHtml::value($header, 'note'))); ?></td>
         </tr>
         
         <tr class="items2">

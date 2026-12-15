@@ -23,7 +23,8 @@ class SaleTaxController extends SelectionController {
         ini_set('memory_limit', '1024M');
 
         $saleInvoice = Search::bind(new SaleInvoice('search'), isset($_GET['SaleInvoice']) ? $_GET['SaleInvoice'] : array());
-        $customerId = isset($_GET['CustomerId']) ? $_GET['CustomerId'] : '';
+//        $customerId = isset($_GET['CustomerId']) ? $_GET['CustomerId'] : '';
+        $customerName = (isset($_GET['CustomerName'])) ? $_GET['CustomerName'] : '';
         $branchId = isset($_GET['BranchId']) ? $_GET['BranchId'] : '';
         $reference = isset($_GET['Reference']) ? $_GET['Reference'] : '';
         $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
@@ -33,11 +34,11 @@ class SaleTaxController extends SelectionController {
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
 
         $branch = Branch::model()->findByPk($branchId);
-        $customers = Customer::model()->findAllByAttributes(array(
-            'branch_id' => $branchId
-        ), array(
-            'order' => 'company ASC'
-        ));
+//        $customers = Customer::model()->findAllByAttributes(array(
+//            'branch_id' => $branchId
+//        ), array(
+//            'order' => 'company ASC'
+//        ));
 
         $saleRecapSummary = new SaleTaxSummary($saleInvoice->search());
         $saleRecapSummary->setupLoading();
@@ -48,7 +49,8 @@ class SaleTaxController extends SelectionController {
             'endDate' => $endDate,
             'branchId' => $branchId,
             'reference' => $reference,
-            'customerId' => $customerId
+//            'customerId' => $customerId
+            'customerName' => $customerName,
         );
         $saleRecapSummary->setupFilter($filters);
 
@@ -59,14 +61,15 @@ class SaleTaxController extends SelectionController {
         $this->render('summary', array(
             'saleInvoice' => $saleInvoice,
             'saleRecapSummary' => $saleRecapSummary,
-            'customerId' => $customerId,
+//            'customerId' => $customerId,
+            'customerName' => $customerName,
             'branchId' => $branchId,
             'reference' => $reference,
             'startDate' => $startDate,
             'endDate' => $endDate,
             'currentSort' => $currentSort,
             'branch' => $branch,
-            'customers' => $customers
+//            'customers' => $customers
         ));
     }
 

@@ -45,7 +45,8 @@ class SaleTaxSummary extends CComponent {
 
 //        $this->dataProvider->criteria->addCondition("t.tax_percentage > 0 AND (t.reference IS NOT NULL AND t.reference <> '')");
         $this->dataProvider->criteria->addBetweenCondition('t.date', $startDate, $endDate);
-        $this->dataProvider->criteria->compare('saleHeader.customer_id', $filters['customerId']);
+//        $this->dataProvider->criteria->compare('saleHeader.customer_id', $filters['customerId']);
+        $this->dataProvider->criteria->compare('customer.company', $filters['customerName'], true);
         $this->dataProvider->criteria->compare('t.branch_id', $filters['branchId']);
         $this->dataProvider->criteria->compare('t.reference', $filters['reference']);
     }

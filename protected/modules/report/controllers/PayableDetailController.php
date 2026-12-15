@@ -9,10 +9,10 @@ class PayableDetailController extends Controller {
     }
 
     public function filterAccess($filterChain) {
-        if ($filterChain->action->id === 'summary'
-                || $filterChain->action->id === 'ajaxHtmlSupplier') {
-            if (!(Yii::app()->user->checkAccess('allFinanceReport') ))
+        if ($filterChain->action->id === 'summary') {
+            if (!(Yii::app()->user->checkAccess('allFinanceReport'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -24,22 +24,23 @@ class PayableDetailController extends Controller {
 
         $purchaseReceipt = Search::bind(new PurchaseReceiptHeader('search'), isset($_GET['PurchaseReceiptHeader']) ? $_GET['PurchaseReceiptHeader'] : array());
 
-        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : '';
-        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : '';
+        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
+        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : date('Y-m-d');
         $pageSize = (isset($_GET['PageSize'])) ? $_GET['PageSize'] : '';
         $currentPage = (isset($_GET['page'])) ? $_GET['page'] : '';
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
-
+        $supplierName = (isset($_GET['SupplierName'])) ? $_GET['SupplierName'] : '';
         $branchId = isset($_GET['BranchId']) ? $_GET['BranchId'] : '';
+        
         $branch = Branch::model()->findByPk($branchId);
-        $supplierId = (isset($_GET['SupplierId'])) ? $_GET['SupplierId'] : '';
-        $suppliers = Supplier::model()->findAllByAttributes(
-            array(
-                'branch_id' => $branchId
-            ), array(
-                'order' => 'name ASC'
-            )
-        );
+//        $supplierId = (isset($_GET['SupplierId'])) ? $_GET['SupplierId'] : '';
+//        $suppliers = Supplier::model()->findAllByAttributes(
+//            array(
+//                'branch_id' => $branchId
+//            ), array(
+//                'order' => 'name ASC'
+//            )
+//        );
 
         $payableDetailSummary = new PayableDetailSummary($purchaseReceipt->search());
         $payableDetailSummary->setupLoading();
@@ -49,12 +50,13 @@ class PayableDetailController extends Controller {
             'startDate' => $startDate,
             'endDate' => $endDate,
             'branchId' => $branchId,
-            'supplierId' => $supplierId
+            'supplierName' => $supplierName,
         );
         $payableDetailSummary->setupFilter($filters);
 
-        if (isset($_GET['SaveExcel']))
+        if (isset($_GET['SaveExcel'])) {
             $this->saveToExcel($payableDetailSummary, $branch, $payableDetailSummary->dataProvider, array('startDate' => $startDate, 'endDate' => $endDate));
+        }
 
         $this->render('summary', array(
             'purchaseReceipt' => $purchaseReceipt,
@@ -64,8 +66,9 @@ class PayableDetailController extends Controller {
             'currentSort' => $currentSort,
             'branchId' => $branchId,
             'branch' => $branch,
-            'supplierId' => $supplierId,
-            'suppliers' => $suppliers
+            'supplierName' => $supplierName,
+//            'supplierId' => $supplierId,
+//            'suppliers' => $suppliers
         ));
     }
 
