@@ -23,7 +23,7 @@ return array(
         'report',
         'gii' => array(
             'class' => 'system.gii.GiiModule',
-            'password' => 'lanusa',
+            'password' => '',
             // If removed, Gii defaults to localhost only. Edit carefully to taste.
             'ipFilters' => array('127.0.0.1', '::1'),
             'generatorPaths' => array(
@@ -60,7 +60,7 @@ return array(
             'connectionString' => 'mysql:host=localhost;dbname=lanusa',
             'emulatePrepare' => true,
             'username' => 'root',
-            'password' => 'Strike*Force1',
+            'password' => '',
             'charset' => 'utf8',
         ),
         /*
@@ -68,7 +68,7 @@ return array(
           'connectionString' => 'mysql:host=localhost; dbname=lanusa',
           'emulatePrepare' => true,
           'username' => 'root',
-          'password' => 'Strike*Force',
+          'password' => '',
           'charset' => 'utf8',
           ),
          */
